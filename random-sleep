@@ -1,3 +1,5 @@
 #! /bin/bash
 
+if [[ "${#}" -ne 2 ]]; then exit 1; fi
+
 sleep "${ shuf -i "${1}-${2}" -n 1 | xargs printf '%04d\n' | sed 's/./&./1'; }"
